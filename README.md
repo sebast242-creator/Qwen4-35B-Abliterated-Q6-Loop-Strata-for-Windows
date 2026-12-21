@@ -16,6 +16,10 @@
 
 Prompt reading was **180–220 tok/s**. These are local observations, not a standardized benchmark or guaranteed speeds. Auto gave the best generation speed in this test and is the kit default.
 
+[<img src="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x2.png" alt="Suzette (Q6) in Strata Console with Loop ×2" width="640">](https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x2.png)
+
+*Strata Console · Q6 · Loop ×2 · click to enlarge.*
+
 ## Windows kit v1.2
 
 | Setting | Default |
