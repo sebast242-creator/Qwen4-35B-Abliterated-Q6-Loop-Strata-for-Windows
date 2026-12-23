@@ -2,35 +2,32 @@
 
 **Suzette** is the higher-precision option in the ShaetherLm Windows kit family. Choose Q6 to try a less compressed version of the same SC117 Qwen4-35B-A3B model, with the Strata Loop adapter. It needs more disk space and memory headroom than IQ4 or Q5. The kit runs locally and is optional: ShaetherLm is a separate download.
 
-[Open the ShaetherLm release and Windows kits](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3) · [Strata 0.2.37](https://github.com/Niko1221/Strata/releases/tag/v0.2.37)
+[Open the ShaetherLm release and Windows kits](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3) · [Strata 0.2.40](https://github.com/Niko1221/Strata/releases/tag/v0.2.40)
 
-## Local test
+## Local benchmarks · UD-Q6_K_XL
 
-**GeForce RTX 5070 Ti · 16 GB VRAM · 32 GB RAM**
+**RTX 5070 Ti (16 GB VRAM) · 32 GB RAM · Windows · Strata engine 0.1.89 · 134,144-token context window**
 
-| Drafting mode | Generation observed |
-| --- | ---: |
-| **Auto** | **50–60 tok/s** |
-| DFlash 2 | ~20 tok/s |
-| MTP | ~10 tok/s |
+| Passes | Read (tok/s) | Generate (tok/s) | RAM (GiB) | Strata Console (click to enlarge) |
+| --- | ---: | ---: | ---: | --- |
+| **×1** | 263 | 58.7 | 26.9 | <a href="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/blob/main/q6%20x1.png"><img src="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x1.png" alt="UD-Q6_K_XL ×1 console" width="230"></a> |
+| **×2** | 157 | 43.8 | 28.8 | <a href="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/blob/main/q6%20x2.png"><img src="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x2.png" alt="UD-Q6_K_XL ×2 console" width="230"></a> |
 
-Prompt reading was **180–220 tok/s**. These are local observations, not a standardized benchmark or guaranteed speeds. Auto gave the best generation speed in this test and is the kit default.
+**×1** offers the highest throughput in these local Q6 tests; **×2** remains the kit default, with Auto drafting. These figures are averages from completed requests, not guaranteed speeds. Prompt length, cache reuse and settings can affect performance.
 
-[<img src="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x2.png" alt="Suzette (Q6) in Strata Console with Loop ×2" width="640">](https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x2.png)
-
-*Strata Console · Q6 · Loop ×2 · click to enlarge.*
-
-## Windows kit v1.2
+## Windows kit v1.3
 
 | Setting | Default |
 | --- | --- |
-| Strata | 0.2.37 · Control 0.1.89 · q4-lite CUDA 13 engine 0.1.89 |
+| Strata | 0.2.40 · Control 0.1.92 · [q4-lite CUDA 13 engine 0.1.89](https://github.com/Niko1221/Strata/releases/tag/v0.2.37) |
 | Reasoning | Loop ×2 · Auto drafting |
 | Starter context | 8,192 tokens |
 | Local API | `http://127.0.0.1:8194/v1` |
 | Model ID | `qwen4-35b-a3b-aether-abliterated-ud-q6_k_xl` |
 
-1. On the [ShaetherLm release](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3), open **Assets** and get the **UD-Q6_K_XL Windows Kit v1.2** ZIP and its matching `.zip.sha`. The ZIP does not include GGUF weights.
+**Native T1 protection:** the v1.3 installer automatically enforces `--spec 2` minimum and `STRATA_PREFILL_LAYER_MAJOR=0` for single-pass launches without the Loop adapter. T2/T3 remain unchanged. The compatible q4-lite engine is still 0.1.89; this is a local workaround, not an upstream fix.
+
+1. On the [ShaetherLm release](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3), open **Assets** and get the **UD-Q6_K_XL Windows Kit v1.3** ZIP and its matching `.zip.sha`. The ZIP does not include GGUF weights.
 2. Extract into a writable SSD folder with at least **90 GB free**. You need 64-bit Windows and a CUDA 13-compatible NVIDIA driver. Run `INSTALL.cmd` to download and verify the **52.2 GB** of original GGUF shards, or reuse them with `INSTALL.cmd -GGUFDirectory "D:\Models"`.
 3. Run `START.cmd`, or start Strata from **Settings → Connection → Strata** in ShaetherLm using the generated JSON profile. Use one launch method. **Close the IQ4 server first**: both kits use port 8194 by default.
 
@@ -39,6 +36,6 @@ Prompt reading was **180–220 tok/s**. These are local observations, not a stan
 - Quantized weights: [SC117 · UD-Q6_K_XL](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/tree/main/UD-Q6_K_XL)
 - Loop adapter: [Strata · Qwen4-35B-A3B](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata)
 
-**FR** · Suzette est l’option Q6, moins compressée que l’IQ4 et le Q5. Le kit Windows v1.2 se trouve dans les Assets de la release ShaetherLm. Il utilise Auto, Loop ×2 et le port 8194, partagé avec Paulette. Les poids sont téléchargés séparément.
+**FR** · Suzette est l’option Q6, moins compressée que l’IQ4 et le Q5. Le kit Windows v1.3 se trouve dans les Assets de la release ShaetherLm. Il utilise Auto, Loop ×2 et le port 8194, partagé avec Paulette. Les poids sont téléchargés séparément. Le kit v1.3 intègre les deux protections T1 natives : `--spec 2` minimum et `STRATA_PREFILL_LAYER_MAJOR=0`.
 
 [Model card on Hugging Face](https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA)
