@@ -2,7 +2,7 @@
 
 **UD-Q6_K_XL** is the higher-precision option in the ShaetherLm Windows kit family. Choose Q6 to try a less compressed version of the same SC117 Qwen4-35B-A3B model, with the Strata Loop adapter. It needs more disk space and memory headroom than IQ4 or Q5. The kit runs locally and is optional: ShaetherLm is a separate download.
 
-[Open the ShaetherLm release and Windows kits](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3) · [Strata 0.2.40](https://github.com/Niko1221/Strata/releases/tag/v0.2.40)
+[Open the ShaetherLm release and Windows kits](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3) · [Strata 0.2.41](https://github.com/Niko1221/Strata/releases/tag/v0.2.41)
 
 ## Local benchmarks · UD-Q6_K_XL
 
@@ -19,13 +19,13 @@
 
 | Setting | Default |
 | --- | --- |
-| Strata | 0.2.40 · Control 0.1.92 · [q4-lite CUDA 13 engine 0.1.89](https://github.com/Niko1221/Strata/releases/tag/v0.2.37) |
+| Strata | 0.2.41 · Control 0.1.93 · [q4-lite CUDA 13 engine 0.1.93](https://github.com/Niko1221/Strata/releases/tag/v0.2.41) |
 | Reasoning | Loop ×2 · Auto drafting |
 | Starter context | 8,192 tokens |
 | Local API | `http://127.0.0.1:8194/v1` |
 | Model ID | `qwen4-35b-a3b-aether-abliterated-ud-q6_k_xl` |
 
-**Native T1 protection:** the v1.3 installer automatically enforces `--spec 2` minimum and `STRATA_PREFILL_LAYER_MAJOR=0` for single-pass launches without the Loop adapter. T2/T3 remain unchanged. The compatible q4-lite engine is still 0.1.89; this is a local workaround, not an upstream fix.
+**Native T1 protection:** the v1.3 installer automatically enforces `--spec 2` minimum and `STRATA_PREFILL_LAYER_MAJOR=0` for single-pass launches without the Loop adapter. T2/T3 remain unchanged. With q4-lite 0.1.93, `STRATA_PREFILL_LAYER_MAJOR=0` is retained as a precaution pending long-context validation of Q6.
 
 1. On the [ShaetherLm release](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3), open **Assets** and get the **UD-Q6_K_XL Windows Kit v1.3** ZIP and its matching `.zip.sha`. The ZIP does not include GGUF weights.
 2. Extract into a writable SSD folder with at least **90 GB free**. You need 64-bit Windows and a CUDA 13-compatible NVIDIA driver. Run `INSTALL.cmd` to download and verify the **52.2 GB** of original GGUF shards, or reuse them with `INSTALL.cmd -GGUFDirectory "D:\Models"`.
