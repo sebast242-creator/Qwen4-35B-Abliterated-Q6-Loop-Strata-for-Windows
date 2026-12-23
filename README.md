@@ -1,6 +1,6 @@
 # Qwen4 35B · Abliterated UD-Q6_K_XL Loop ShaetherLm Kit for Strata on Windows
 
-**Suzette** is the higher-precision option in the ShaetherLm Windows kit family. Choose Q6 to try a less compressed version of the same SC117 Qwen4-35B-A3B model, with the Strata Loop adapter. It needs more disk space and memory headroom than IQ4 or Q5. The kit runs locally and is optional: ShaetherLm is a separate download.
+**UD-Q6_K_XL** is the higher-precision option in the ShaetherLm Windows kit family. Choose Q6 to try a less compressed version of the same SC117 Qwen4-35B-A3B model, with the Strata Loop adapter. It needs more disk space and memory headroom than IQ4 or Q5. The kit runs locally and is optional: ShaetherLm is a separate download.
 
 [Open the ShaetherLm release and Windows kits](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.6.3) · [Strata 0.2.40](https://github.com/Niko1221/Strata/releases/tag/v0.2.40)
 
@@ -36,6 +36,6 @@
 - Quantized weights: [SC117 · UD-Q6_K_XL](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/tree/main/UD-Q6_K_XL)
 - Loop adapter: [Strata · Qwen4-35B-A3B](https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata)
 
-**FR** · Suzette est l’option Q6, moins compressée que l’IQ4 et le Q5. Le kit Windows v1.3 se trouve dans les Assets de la release ShaetherLm. Il utilise Auto, Loop ×2 et le port 8194, partagé avec Paulette. Les poids sont téléchargés séparément. Le kit v1.3 intègre les deux protections T1 natives : `--spec 2` minimum et `STRATA_PREFILL_LAYER_MAJOR=0`.
+**FR** · Le Q6 est l’option Q6, moins compressée que l’IQ4 et le Q5. Le kit Windows v1.3 se trouve dans les Assets de la release ShaetherLm. Il utilise Auto, Loop ×2 et le port 8194, partagé avec le kit IQ4. Les poids sont téléchargés séparément. Le kit v1.3 intègre les deux protections T1 natives : `--spec 2` minimum et `STRATA_PREFILL_LAYER_MAJOR=0`.
 
 [Model card on Hugging Face](https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA)
