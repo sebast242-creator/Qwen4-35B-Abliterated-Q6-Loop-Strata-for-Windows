@@ -2,7 +2,7 @@
 
 **UD-Q6_K_XL** is the higher-precision option in the ShaetherLm Windows kit family. Choose Q6 to try a less compressed version of the same SC117 Qwen4-35B-A3B model, with the Strata Loop adapter. It needs more disk space and memory headroom than IQ4 or Q5. The kit runs locally and is optional: ShaetherLm is a separate download.
 
-[Open ShaetherLm 1.8.0 and Windows kits](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0) · [Strata 0.2.42](https://github.com/Niko1221/Strata/releases/tag/v0.2.42)
+[Open ShaetherLm 1.8.0 and Windows kits](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0) · [Strata 0.2.45](https://github.com/Niko1221/Strata/releases/tag/v0.2.45)
 
 ## Local benchmarks · UD-Q6_K_XL
 
@@ -19,13 +19,13 @@
 
 | Setting | Default |
 | --- | --- |
-| Strata | 0.2.42 · Control 0.1.94 · [q4-lite CUDA 13 engine 0.1.94](https://github.com/Niko1221/Strata/releases/tag/v0.2.42) |
+| Strata | 0.2.45 · Control 0.1.97 · [q4-lite CUDA 13 engine 0.1.97](https://github.com/Niko1221/Strata/releases/tag/v0.2.45) |
 | Reasoning | Loop ×2 · Auto drafting |
-| Starter context | 8,192 tokens |
+| Starter context | 32,768 tokens |
 | Local API | `http://127.0.0.1:8194/v1` |
 | Model ID | `qwen4-35b-a3b-aether-abliterated-ud-q6_k_xl` |
 
-**Native T1 protection:** the v1.3 installer automatically enforces `--spec 2` minimum and `STRATA_PREFILL_LAYER_MAJOR=0` for single-pass launches without the Loop adapter. The T1 layer-major safeguard is retained as a precaution. Loop ×2 uses `--prefill auto`, previously validated on Q5 with q4-lite 0.1.93; full GPU validation with 0.1.94 is pending. T3 remains unchanged.
+**Native T1 protection:** the v1.3 installer automatically enforces `--spec 2` minimum and `STRATA_PREFILL_LAYER_MAJOR=0` for single-pass launches without the Loop adapter. The T1 layer-major safeguard is retained as a precaution. T1 and T2 use `--prefill auto` while retaining the existing layer-major safeguard. On q4-lite 0.1.97, local GPU checks at the starter context of 32,768 tokens verified correct responses in ×1 and ×2 modes. T3 remains unchanged.
 
 1. On the [ShaetherLm 1.8.0 release](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0), open **Assets** and get the **UD-Q6_K_XL Windows Kit v1.3** ZIP and its matching `.zip.sha`. The ZIP does not include GGUF weights.
 2. Extract into a writable SSD folder with at least **90 GB free**. You need 64-bit Windows and a CUDA 13-compatible NVIDIA driver. Run `INSTALL.cmd` to download and verify the **52.2 GB** of original GGUF shards, or reuse them with `INSTALL.cmd -GGUFDirectory "D:\Models"`.
