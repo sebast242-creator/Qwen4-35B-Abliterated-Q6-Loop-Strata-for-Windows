@@ -6,14 +6,16 @@
 
 ## Local benchmarks · UD-Q6_K_XL
 
-**RTX 5070 Ti (16 GB VRAM) · 32 GB RAM · Windows · Strata engine 0.1.89 · 134,144-token context window**
+**RTX 5070 Ti (16 GB VRAM) · 32 GB RAM · Windows · Strata 0.2.45 · Engine 0.1.97 · XHigh · 138,240-token context window**
 
 | Passes | Read (tok/s) | Generate (tok/s) | RAM (GiB) | Strata Console (click to enlarge) |
 | --- | ---: | ---: | ---: | --- |
-| **×1** | 263 | 58.7 | 26.9 | <a href="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/blob/main/q6%20x1.png"><img src="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x1.png" alt="UD-Q6_K_XL ×1 console" width="230"></a> |
-| **×2** | 157 | 43.8 | 28.8 | <a href="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/blob/main/q6%20x2.png"><img src="https://huggingface.co/sebast242/LOOPED-ABLITERATED-QWEN4-35B-SC117-Q6-K-XL-STRATA/resolve/main/q6%20x2.png" alt="UD-Q6_K_XL ×2 console" width="230"></a> |
+| **×1** | 683.3 | 39.7 | 26.0 | <a href="https://raw.githubusercontent.com/sebast242-creator/ShaetherLm/efc831f056f4915bf6d13d5b8f6a9a26da0674de/benchmarks/qwen4-35b/ud-q6-k-xl-x1.png"><img src="https://raw.githubusercontent.com/sebast242-creator/ShaetherLm/efc831f056f4915bf6d13d5b8f6a9a26da0674de/benchmarks/qwen4-35b/ud-q6-k-xl-x1.png" alt="UD-Q6_K_XL ×1 console" width="230"></a> |
+| **×2** | 384.2 | 22.6 | 25.6 | <a href="https://raw.githubusercontent.com/sebast242-creator/ShaetherLm/efc831f056f4915bf6d13d5b8f6a9a26da0674de/benchmarks/qwen4-35b/ud-q6-k-xl-x2.png"><img src="https://raw.githubusercontent.com/sebast242-creator/ShaetherLm/efc831f056f4915bf6d13d5b8f6a9a26da0674de/benchmarks/qwen4-35b/ud-q6-k-xl-x2.png" alt="UD-Q6_K_XL ×2 console" width="230"></a> |
 
-**×1** offers the highest throughput in these local Q6 tests; **×2** remains the kit default, with Auto drafting. These figures are averages from completed requests, not guaranteed speeds. Prompt length, cache reuse and settings can affect performance.
+**×1** offers the highest throughput in these local Q6 tests; **×2** remains the kit default, with Auto drafting.
+
+All configurations ran the same Moltbook task with occasional web browsing. Reading excludes tokens reused from cache. Generation uses the Strata Console run average. RAM shows total system usage at capture time.
 
 ## Windows kit v1.3
 
